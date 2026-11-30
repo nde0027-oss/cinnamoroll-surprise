@@ -12,7 +12,7 @@ body{
  margin:0;
  color:#587b98;
  font-family:"Trebuchet MS",Arial,sans-serif;
- background-color:#eaf7ff;
+ background:#eaf7ff;
  background-image:
  linear-gradient(90deg,#ffffff80 50%,transparent 50%),
  linear-gradient(#ffffff80 50%,transparent 50%);
@@ -21,7 +21,7 @@ body{
 .page{
  display:none;
  min-height:100vh;
- padding:24px 14px;
+ padding:25px 14px 125px;
  align-items:center;
  justify-content:center;
 }
@@ -50,8 +50,7 @@ h2{font-size:2rem}
 }
 p{line-height:1.7}
 .cinnamoroll{
- width:190px;
- height:155px;
+ width:190px;height:155px;
  object-fit:contain;
  display:block;
  margin:10px auto;
@@ -82,10 +81,8 @@ p{line-height:1.7}
 .polaroid:nth-child(2){transform:rotate(2deg)}
 .polaroid:nth-child(3){transform:rotate(-1deg)}
 .polaroid img{
- width:100%;
- height:140px;
- object-fit:cover;
- display:block;
+ width:100%;height:140px;
+ object-fit:cover;display:block;
 }
 .photos.two img{height:185px}
 .photos.one img{height:270px}
@@ -95,35 +92,75 @@ p{line-height:1.7}
  margin-top:7px;
 }
 button{
- border:0;
- border-radius:30px;
- background:#83c1e8;
- color:white;
+ border:0;border-radius:30px;
+ background:#83c1e8;color:white;
  padding:12px 19px;
- font-size:.95rem;
- font-weight:bold;
+ font-size:.95rem;font-weight:bold;
  box-shadow:0 4px 0 #5da4d2;
- margin:6px;
- cursor:pointer;
+ margin:6px;cursor:pointer;
 }
 .pink{background:#f2b8d0;box-shadow:0 4px 0 #df91b1}
 .back{background:#d7efff;color:#578db4;box-shadow:none}
 .choice{display:block;width:min(100%,290px);margin:12px auto}
-.music{
- background:#f2faff;
- border:1px dashed #9ccce9;
- border-radius:15px;
- padding:10px;
- margin:14px auto;
- max-width:380px;
+.letter{
+ text-align:left;
+ line-height:1.85;
+ font-size:.96rem;
+ padding:5px 8px;
+ overflow-wrap:break-word;
 }
-.music button{font-size:.82rem;padding:10px 13px}
+.letter p{margin:0 0 17px}
+.signature{
+ text-align:center;
+ color:#579bc9;
+ font-family:Georgia,serif;
+ font-size:1.2rem;
+ margin-top:20px;
+}
 .tiny{font-size:.8rem;color:#8aafc8}
+.player{
+ position:fixed;
+ z-index:10;
+ bottom:10px;
+ left:10px;
+ right:10px;
+ max-width:540px;
+ margin:auto;
+ padding:12px;
+ border:1px solid #b8def3;
+ border-radius:20px;
+ background:#f7fcffed;
+ box-shadow:0 5px 22px #579bc933;
+ backdrop-filter:blur(10px);
+}
+.player-title{
+ font-size:.75rem;
+ color:#579bc9;
+ font-weight:bold;
+ margin-bottom:7px;
+}
+.player select{
+ width:100%;
+ border:1px solid #b7dcef;
+ border-radius:12px;
+ background:white;
+ color:#587b98;
+ padding:10px;
+ font-size:.85rem;
+}
+.player-buttons{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin-top:7px;
+}
+.player-buttons button{margin:0;padding:9px 17px}
 @media(max-width:390px){
  .photos{gap:5px}
  .polaroid{padding:5px 5px 14px}
  .polaroid img{height:118px}
  .photos.two img{height:150px}
+ .letter{font-size:.91rem;padding:4px}
 }
 </style>
 </head>
@@ -133,7 +170,6 @@ button{
 <!-- HALAMAN 1 -->
 <section class="page active" id="home">
 <div class="card">
-
 <div class="kicker">a little birthday surprise for</div>
 
 <img class="cinnamoroll"
@@ -141,7 +177,6 @@ src="https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png"
 alt="Cinnamoroll">
 
 <div class="bow">☁︎ ♡ 🎀 ♡ ☁︎</div>
-
 <h1>Happy Birthday<br>Paienn!</h1>
 
 <p>
@@ -152,150 +187,138 @@ happiness you deserve.
 
 <div class="photos">
 <div class="polaroid">
-<img src="07a1d8f7-0e86-4fe8-8179-7ff655a006fd.jpeg">
+<img src="07a1d8f7-0e86-4fe8-8179-7ff655a006fd.jpeg" alt="Paienn">
 <div class="caption">pretty day ♡</div>
 </div>
-
 <div class="polaroid">
-<img src="3a3fdc68-cb62-4baa-9135-233eed6d5b8a.jpeg">
+<img src="3a3fdc68-cb62-4baa-9135-233eed6d5b8a.jpeg" alt="Paienn">
 <div class="caption">sweet moment</div>
 </div>
-
 <div class="polaroid">
-<img src="44503593-7165-4d31-ac31-c09adefc2563.jpeg">
+<img src="44503593-7165-4d31-ac31-c09adefc2563.jpeg" alt="Friends">
 <div class="caption">our memories</div>
 </div>
 </div>
 
-<div class="music">
-<b>♪ Choose your birthday mood</b><br>
-<button onclick="tune(0)">Soft piano ♫</button>
-<button class="pink" onclick="tune(1)">Cute melody ♡</button>
-<button class="back" onclick="stopTune()">Stop</button>
-</div>
-
+<div class="bow">♡ made with lots of love ♡</div>
 <button onclick="go('choose')">Open your surprise →</button>
-<div class="tiny">made with lots of love ♡</div>
-
 </div>
 </section>
 
 <!-- HALAMAN 2 -->
 <section class="page" id="choose">
 <div class="card">
-
 <div class="bow">🎀</div>
 <div class="kicker">a little something from us</div>
-
-<h2>Choose your message</h2>
-
-<p>
-There are two special messages waiting for you.
-Which one would you like to read first?
-</p>
+<h2>Choose Your Message</h2>
+<p>There are two special messages waiting for you. Which one would you like to read first?</p>
 
 <div class="photos two">
 <div class="polaroid">
-<img src="52b49819-6932-475e-9a53-65aee8332053.jpeg">
+<img src="52b49819-6932-475e-9a53-65aee8332053.jpeg" alt="Friends">
 <div class="caption">together ♡</div>
 </div>
-
 <div class="polaroid">
-<img src="56e0d48a-7443-4bc5-9882-c8cf3a8bead6.jpeg">
+<img src="56e0d48a-7443-4bc5-9882-c8cf3a8bead6.jpeg" alt="Friends">
 <div class="caption">good times</div>
 </div>
 </div>
 
-<button class="choice" onclick="go('bontot')">
-💌 Pesan Bontot
-</button>
-
-<button class="choice pink" onclick="go('peluy')">
-💌 Pesan Peluy
-</button>
-
+<button class="choice" onclick="go('bontot')">💌 Pesan Bontot</button>
+<button class="choice pink" onclick="go('peluy')">💌 Pesan Peluy</button>
 <button class="back" onclick="go('home')">← Back</button>
-
 </div>
 </section>
 
-<!-- HALAMAN PESAN BONTOT -->
+<!-- HALAMAN 3: BONTOT -->
 <section class="page" id="bontot">
 <div class="card">
-
-<div class="kicker">a message from bontot</div>
-<div class="bow">☁︎ ♡</div>
-
+<div class="kicker">a letter from bontot</div>
+<div class="bow">☁︎ ♡ 🎀</div>
 <h2>Dear Paienn,</h2>
 
 <div class="photos one">
 <div class="polaroid">
-<img src="5939edad-6082-45b5-8002-6d95e743e51d.jpeg">
-<div class="caption">a memory to keep</div>
+<img src="5939edad-6082-45b5-8002-6d95e743e51d.jpeg" alt="Friends">
+<div class="caption">a memory to keep ♡</div>
 </div>
 </div>
 
-<p>
-Happy birthday, Paienn! Semoga di umur yang baru
-ini semua hal baik selalu datang ke kamu. Semoga
-selalu sehat, bahagia, dimudahkan semua urusannya,
-dan semua yang kamu impikan satu per satu tercapai.
-Thank you for being you. Jangan lupa bahagia hari ini
-dan seterusnya! ♡
-</p>
+<div class="letter">
+<p>Happyy birthdayyy, Paiennn! 🤍</p>
 
-<div class="music">
-<b>♪ Pick a little tune</b><br>
-<button onclick="tune(0)">Soft piano ♫</button>
-<button class="back" onclick="stopTune()">Stop</button>
+<p>Selamat bertambah usia tuaa! Banyak banget hal yang mau wa ucapin di hari spesial de ini saking banyaknya sampe gatau mau ngomong apa. hehee. Pertama, wa mau bilang terima kasih karena selama ini de tu dah jadi salah satu orang yang begitu berarti buat wa.</p>
+
+<p>Buat wa, Paien de bukan cuma sekadar teman, tapi udah macam cece sendiri oo. Bahkan rumah de ni rasanya sudah seperti rumah kedua buat wa. HAHAHA Tempat di mana wa bisa datang, melepas lelah, cerita apa saja, bahkan menangis tanpa harus merasa malu atau berpura-pura kalau everything is fine.</p>
+
+<p>Thankyouu yaa Paien, karena de selalu mau dengerin cerita-cerita wa, bahkan ketika masalah yang wa ceritakan mungkin itu-itu lagi. thankyouu karena de selalu peka sama keadaan keadaan wa. Kadang ketika wa lagi murung atau tiba-tiba diam, de bisa sadar kalau ada sesuatu yang lagi nggak baik-baik saja, lalu nanyain keadaan wa. Hal-hal kecil seperti itu mungkin terlihat sederhana, tapi jujur, sangat berarti buat wa. &gt;&lt;</p>
+
+<p>Thankyouu juga karena selalu care, selalu mau bantu, selalu ngasih tempat buat wa singgah, entah itu sekadar numpang tidur pagi-pagi, titip print, atau akhirnya malah lanjut main dan menghabiskan waktu bareng bareng. Hal-hal sederhana yang mungkin buat de biasa saja, tapi buat wa jadi kenangan.</p>
+
+<p>wa bersyukur banget bisa kenal de dan punya seseorang seperti de di hidup wa. Semoga de juga selalu dikelilingi orang-orang baik, sebagaimana de selama ini selalu berusaha jadi orang baik buat orang-orang di sekitar de. anjayy</p>
+
+<p>Di umur yang baru ini, wa doain semoga de selalu sehat, bahagia, dilancarkan semua urusannya, dimudahkan setiap langkahnya, dan semua hal yang de impikan bisa tercapai satu per satu. Semoga kalau selama ini de sering jadi tempat orang lain bercerita dan bersandar, de juga selalu punya tempat untuk pulang, bercerita, dan bersandar ketika de sendiri sedang capek.</p>
+
+<p>Jangan lupa be happyyy ya, paienn. Jangan terlalu sering memendam semuanya sendiri. de juga pantas didengarkan, diperhatikan, dan disayangi sebagaimana de selama ini melakukan itu kepada orang lain.</p>
+
+<p>Once again, happy birthdayyy, Paien! Thank you for being one of my favorite person and place. Semoga kita masih punya banyak waktu untuk cerita, ketawa, main, dan menciptakan kenangan-kenangan lainnya.</p>
+
+<p>Love you, Paienn! 🤍</p>
 </div>
 
+<div class="signature">With love, Bontot ♡</div>
 <button onclick="go('choose')">← Back to messages</button>
 <button class="pink" onclick="go('peluy')">Next message →</button>
-
 </div>
 </section>
 
-<!-- HALAMAN PESAN PELUY -->
+<!-- HALAMAN 4: PELUY -->
 <section class="page" id="peluy">
 <div class="card">
-
-<div class="kicker">a message from peluy</div>
-<div class="bow">🎀 ♡</div>
-
+<div class="kicker">a letter from peluy</div>
+<div class="bow">🎀 ♡ ☁︎</div>
 <h2>For Paienn!</h2>
 
 <div class="photos one">
 <div class="polaroid">
-<img src="6dd01a98-e29c-4bfe-bffb-9df356752e8c.jpeg">
-<div class="caption">our little moments</div>
+<img src="6dd01a98-e29c-4bfe-bffb-9df356752e8c.jpeg" alt="Friends">
+<div class="caption">our little moments ♡</div>
 </div>
 </div>
 
-<p>
-Happiest birthdayyy! Semoga hari-harimu selalu
-dipenuhi hal-hal menyenangkan, ketawa yang banyak,
-rezeki yang lancar, dan orang-orang baik di sekelilingmu.
-Tetap jadi Paienn yang seru dan jangan pernah berhenti
-mengejar hal-hal yang kamu mau. Sending you lots of love! ♡
-</p>
+<div class="letter">
+<p>Happy Birthday, paiennn! ♡</p>
 
-<div class="music">
-<b>♪ Pick a little tune</b><br>
-<button class="pink" onclick="tune(1)">Cute melody ♡</button>
-<button class="back" onclick="stopTune()">Stop</button>
+<p>Happy birthday to one of my favorite people!</p>
+
+<p>Ga meyangka kalau kita awalnya cuma kenal di semester 1, ternyata bisa sedekat ini sampai semester 5? I’m genuinely so happy that I got to meet you. Nggak pernah nyangka kalau kita bisa se-klop ini, saling memahami, dan masih bertahan sampai sekarang. I’m truly grateful that our paths crossed.</p>
+
+<p>Thank you for all the stories we’ve shared, the trust we’ve built, and all the little moments that turned into beautiful memories. Thank you karena sudah jadi salah satu orang yang bisa aku ajak cerita, ketawa, dan melakukan hal-hal random bareng. From cooking, making slime, drawing, watching, Velocity TikToks, sharing horror stories, sampai apa apa ato ke mana-mana bareng. Somehow, even the simplest things become more fun when I do them with you.</p>
+
+<p>On your special day, I wish you nothing but the best things in life. Semoga kamu selalu dikelilingi kebahagiaan, diberikan kesehatan, dilancarkan segala urusannya, dan selalu mendapatkan hal-hal baik. I hope you always have the chance to make your parents proud and happy, selalu disayang dan menyayangi, dan mendapatkan all the love that you deserve.</p>
+
+<p>May you always be surrounded by kind and genuine people who bring out the best in you. Kalau suatu saat hidup terasa berat, I hope you always find the strength to keep going. Jangan pernah kehilangan diri sendiri hanya karena keadaan nggak selalu berjalan sesuai keinginan. You’re stronger than you think, and I hope you never forget that.</p>
+
+<p>I also hope you never stop exploring your creativity. Terus lakukan hal-hal yang kamu suka, whether it’s makeup, cooking, doing nails, drawing, or trying something completely new. Jangan pernah takut untuk belajar dan mencoba hal baru. Keep creating, keep learning, and keep discovering more beautiful things about yourself.</p>
+
+<p>Most importantly, always be yourself and love your self more. I hope you continue growing into someone who is more confident, kind, and happy. Semoga senyummu nggak pernah hilang, dan semoga selalu ada banyak alasan untuk kamu bahagia.</p>
+
+<p>Thank you for being one of my closest friends. Aku berharap kita masih punya banyak waktu untuk menciptakan memories bersama, melakukan hal-hal random, sharing more stories, mencoba banyak hal baru, dan tentunya punya lebih banyak unforgettable moments di semester-semester berikutnya.</p>
+
+<p>So, enjoy your special day, girlll! You deserve all the happiness in the world. Jangan lupa bahagia, jangan terlalu keras sama diri sendiri, and never stop being the amazing person you are.</p>
+
+<p>Love you, happy birthdayy paiiii♡</p>
 </div>
 
+<div class="signature">With love, Peluy ♡</div>
 <button onclick="go('choose')">← Back to messages</button>
-<button onclick="go('closing')">One last thing →</button>
-
+<button class="pink" onclick="go('closing')">One last thing →</button>
 </div>
 </section>
 
-<!-- HALAMAN PENUTUP -->
+<!-- HALAMAN 5: CLOSING -->
 <section class="page" id="closing">
 <div class="card">
-
 <div class="kicker">one more thing...</div>
 
 <img class="cinnamoroll"
@@ -313,28 +336,41 @@ to smile. You deserve the sweetest things in life!
 
 <div class="photos">
 <div class="polaroid">
-<img src="ac446491-cef9-4d6a-a7f2-ccb914404b18.jpeg">
+<img src="ac446491-cef9-4d6a-a7f2-ccb914404b18.jpeg" alt="Friends">
 <div class="caption">best days</div>
 </div>
-
 <div class="polaroid">
-<img src="b603ff28-c398-4fe5-8b81-b134ebfc992a.jpeg">
+<img src="b603ff28-c398-4fe5-8b81-b134ebfc992a.jpeg" alt="Friends">
 <div class="caption">fun times</div>
 </div>
-
 <div class="polaroid">
-<img src="a28ac2f0-a75d-4d0c-99cb-aeb0ccc7863e.jpeg">
+<img src="a28ac2f0-a75d-4d0c-99cb-aeb0ccc7863e.jpeg" alt="Friends">
 <div class="caption">forever memories</div>
 </div>
 </div>
 
 <div class="bow">☁︎ ♡ 🎀 ♡ ☁︎</div>
 <h2>Love you, Paienn!</h2>
-
 <button onclick="go('home')">↻ Read it again</button>
-
 </div>
 </section>
+
+<!-- PEMUTAR MUSIK -->
+<div class="player">
+<div class="player-title">♫ Paienn's Birthday Playlist</div>
+<select id="songSelect" onchange="changeSong()">
+<option value="lagu1.mp3.mp3">1. Sunshine Through the Rain — Shi Yankai</option>
+<option value="lagu2.mp3.mp3">2. Still With You — Jungkook</option>
+<option value="lagu3.mp3.mp3">3. You'll Be in My Heart — NIKI</option>
+<option value="lagu4.mp3.mp3">4. Zankyou Sanka — Aimer</option>
+</select>
+<div class="player-buttons">
+<button onclick="playSong()">▶ Play</button>
+<button class="pink" onclick="pauseSong()">Ⅱ Pause</button>
+<button onclick="nextSong()">Next ♡</button>
+</div>
+<audio id="music" preload="none"></audio>
+</div>
 
 <script>
 function go(id){
@@ -345,51 +381,33 @@ function go(id){
  window.scrollTo(0,0);
 }
 
-let ctx=null,osc=[];
+const music=document.getElementById('music');
+const select=document.getElementById('songSelect');
 
-function stopTune(){
- if(ctx){
-  osc.forEach(o=>{try{o.stop()}catch(e){}});
-  osc=[];
-  ctx.close();
-  ctx=null;
+function changeSong(){
+ music.pause();
+ music.src=select.value;
+ music.load();
+}
+
+function playSong(){
+ if(!music.src || !music.src.endsWith(select.value)){
+  music.src=select.value;
  }
+ music.play().catch(()=>alert('Lagu belum bisa diputar. Periksa nama file MP3 di GitHub.'));
 }
 
-function tune(which){
- stopTune();
- let AC=window.AudioContext||window.webkitAudioContext;
- if(!AC)return;
-
- ctx=new AC();
-
- let ns=which
- ?[659,784,880,784,659,587,659,784]
- :[523,659,784,659,587,659,523];
-
- let t=ctx.currentTime+.05;
-
- ns.forEach(n=>{
-  let o=ctx.createOscillator();
-  let g=ctx.createGain();
-
-  o.type='sine';
-  o.frequency.value=n;
-
-  g.gain.setValueAtTime(.0001,t);
-  g.gain.exponentialRampToValueAtTime(.07,t+.04);
-  g.gain.exponentialRampToValueAtTime(.0001,t+.36);
-
-  o.connect(g);
-  g.connect(ctx.destination);
-
-  o.start(t);
-  o.stop(t+.38);
-
-  osc.push(o);
-  t+=.4;
- });
+function pauseSong(){
+ music.pause();
 }
+
+function nextSong(){
+ select.selectedIndex=(select.selectedIndex+1)%select.options.length;
+ changeSong();
+ playSong();
+}
+
+music.addEventListener('ended',nextSong);
 </script>
 
 </body>
