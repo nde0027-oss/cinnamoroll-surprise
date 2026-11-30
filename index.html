@@ -10,333 +10,385 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:'Trebuchet MS',sans-serif;
- color:#496d91;
- background:#eaf6ff;
+ color:#587b98;
+ font-family:"Trebuchet MS",Arial,sans-serif;
+ background-color:#eaf7ff;
  background-image:
- linear-gradient(90deg,#c6e3fa 1px,transparent 1px),
- linear-gradient(#c6e3fa 1px,transparent 1px);
- background-size:20px 20px;
+ linear-gradient(90deg,#ffffff80 50%,transparent 50%),
+ linear-gradient(#ffffff80 50%,transparent 50%);
+ background-size:28px 28px;
 }
-.container{
- max-width:650px;
- margin:auto;
- padding:25px 15px;
+.page{
+ display:none;
  min-height:100vh;
+ padding:24px 14px;
+ align-items:center;
+ justify-content:center;
 }
+.page.active{display:flex}
 .card{
- background:#fff;
- border:2px solid #c8e4fa;
- border-radius:24px;
- padding:25px 19px;
+ width:min(100%,560px);
+ margin:auto;
  text-align:center;
- box-shadow:5px 7px 0 #b9dcf4;
+ background:#fffffff0;
+ border:2px solid white;
+ border-radius:26px;
+ padding:25px 17px;
+ box-shadow:0 12px 35px #579bc933;
+ outline:1px dashed #a8d6f1;
+ outline-offset:-10px;
 }
-.hidden{display:none!important}
-h1,h2{
- color:#507da8;
- font-family:Georgia,serif;
-}
-h1{font-size:37px}
-h2{font-size:27px}
-p{line-height:1.8}
-.ribbon{font-size:35px}
-.cinna{
- width:190px;
- max-width:75%;
- height:150px;
- object-fit:contain;
- margin:10px auto;
- display:block;
-}
-.subtitle{
+h1,h2{font-family:Georgia,serif;color:#579bc9}
+h1{font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.05}
+h2{font-size:2rem}
+.kicker{
+ font-size:.72rem;
  letter-spacing:3px;
- font-size:11px;
- color:#78a9d0;
+ text-transform:uppercase;
+ color:#83b9da;
+ font-weight:bold;
 }
-.btn{
- background:#80b7df;
- color:white;
- border:0;
- border-radius:18px;
- padding:14px 23px;
- margin:8px 4px;
- font-size:15px;
- box-shadow:0 4px 0 #c1e2fa;
- cursor:pointer;
+p{line-height:1.7}
+.cinnamoroll{
+ width:190px;
+ height:155px;
+ object-fit:contain;
+ display:block;
+ margin:10px auto;
 }
-.btn:active{transform:translateY(3px)}
-.back{
- background:#edf7ff;
- color:#5888b2;
- border:1px solid #c9e5fa;
- border-radius:20px;
- padding:10px 17px;
-}
-.photo{
- width:100%;
- max-height:310px;
- object-fit:cover;
- border:8px solid #e6f4ff;
- border-radius:17px;
- margin:12px 0;
-}
-.placeholder{
- background:#eff8ff;
- border:2px dashed #b6d8f3;
- border-radius:17px;
- padding:55px 10px;
- margin:15px 0;
- color:#81a9ca;
-}
-.menu{
+.bow{font-size:2rem;color:#e9a9c7}
+.photos{
  display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
  margin:20px 0;
 }
-.menu button{
- background:#edf7ff;
- border:2px solid #cce5fa;
- border-radius:19px;
- padding:23px 8px;
- color:#507da8;
- font-size:16px;
+.photos.two{
+ grid-template-columns:repeat(2,1fr);
+ max-width:420px;
+ margin:20px auto;
+}
+.photos.one{
+ grid-template-columns:1fr;
+ max-width:300px;
+ margin:20px auto;
+}
+.polaroid{
+ background:white;
+ padding:6px 6px 17px;
+ box-shadow:0 4px 13px #7ba9c533;
+ transform:rotate(-2deg);
+}
+.polaroid:nth-child(2){transform:rotate(2deg)}
+.polaroid:nth-child(3){transform:rotate(-1deg)}
+.polaroid img{
+ width:100%;
+ height:140px;
+ object-fit:cover;
+ display:block;
+}
+.photos.two img{height:185px}
+.photos.one img{height:270px}
+.caption{
+ font:.75rem Georgia,serif;
+ color:#8ab6d2;
+ margin-top:7px;
+}
+button{
+ border:0;
+ border-radius:30px;
+ background:#83c1e8;
+ color:white;
+ padding:12px 19px;
+ font-size:.95rem;
+ font-weight:bold;
+ box-shadow:0 4px 0 #5da4d2;
+ margin:6px;
  cursor:pointer;
 }
-.menu span{
- display:block;
- font-size:35px;
- margin-bottom:10px;
-}
-.message{
- background:#f6fbff;
- border:1px solid #cfe6fa;
- border-radius:15px;
- padding:20px;
- line-height:1.9;
- margin:15px 0;
-}
+.pink{background:#f2b8d0;box-shadow:0 4px 0 #df91b1}
+.back{background:#d7efff;color:#578db4;box-shadow:none}
+.choice{display:block;width:min(100%,290px);margin:12px auto}
 .music{
- background:#edf7ff;
+ background:#f2faff;
+ border:1px dashed #9ccce9;
  border-radius:15px;
- padding:14px;
- margin:15px 0;
+ padding:10px;
+ margin:14px auto;
+ max-width:380px;
 }
-audio{width:100%;margin-top:8px}
-.decoration{
- color:#8bbce2;
- letter-spacing:9px;
- margin:15px 0;
+.music button{font-size:.82rem;padding:10px 13px}
+.tiny{font-size:.8rem;color:#8aafc8}
+@media(max-width:390px){
+ .photos{gap:5px}
+ .polaroid{padding:5px 5px 14px}
+ .polaroid img{height:118px}
+ .photos.two img{height:150px}
 }
-.page{display:none}
-.page.active{display:block}
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<!-- PAGE 1: BIRTHDAY -->
-<section id="birthday" class="page active">
+<!-- HALAMAN 1 -->
+<section class="page active" id="home">
 <div class="card">
 
-<div class="ribbon">🎀 ☁️ 🎀</div>
-<p class="subtitle">A LITTLE BIRTHDAY SURPRISE</p>
+<div class="kicker">a little birthday surprise for</div>
 
-<img class="cinna"
+<img class="cinnamoroll"
 src="https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png"
 alt="Cinnamoroll">
 
-<h1>Happy Birthday<br>Paienn! ♡</h1>
+<div class="bow">☁︎ ♡ 🎀 ♡ ☁︎</div>
+
+<h1>Happy Birthday<br>Paienn!</h1>
 
 <p>
-Ada sesuatu yang kecil,<br>
-tapi dibuat khusus untuk kamu.
+Today is all about you! I hope your day is filled
+with love, laughter, sweet memories, and all the
+happiness you deserve.
 </p>
 
-<div class="placeholder" id="birthdayPlaceholder">
-📷<br>Foto Paienn akan ditambahkan di sini
+<div class="photos">
+<div class="polaroid">
+<img src="07a1d8f7-0e86-4fe8-8179-7ff655a006fd.jpeg">
+<div class="caption">pretty day ♡</div>
+</div>
+
+<div class="polaroid">
+<img src="3a3fdc68-cb62-4baa-9135-233eed6d5b8a.jpeg">
+<div class="caption">sweet moment</div>
+</div>
+
+<div class="polaroid">
+<img src="44503593-7165-4d31-ac31-c09adefc2563.jpeg">
+<div class="caption">our memories</div>
+</div>
 </div>
 
 <div class="music">
-<b>🎵 Birthday Music</b>
-<p class="subtitle">YOUR SPECIAL SONG</p>
-<audio id="birthdayMusic" controls></audio>
+<b>♪ Choose your birthday mood</b><br>
+<button onclick="tune(0)">Soft piano ♫</button>
+<button class="pink" onclick="tune(1)">Cute melody ♡</button>
+<button class="back" onclick="stopTune()">Stop</button>
 </div>
 
-<div class="decoration">♡ ☁️ ♡ ☁️ ♡</div>
-
-<button class="btn" onclick="showPage('choices')">
-Open Your Gift ♡
-</button>
+<button onclick="go('choose')">Open your surprise →</button>
+<div class="tiny">made with lots of love ♡</div>
 
 </div>
 </section>
 
-<!-- PAGE 2: TWO CHOICES -->
-<section id="choices" class="page">
+<!-- HALAMAN 2 -->
+<section class="page" id="choose">
 <div class="card">
 
-<div class="ribbon">🎀 ♡ 🎀</div>
+<div class="bow">🎀</div>
+<div class="kicker">a little something from us</div>
 
-<img class="cinna"
-src="https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png"
-alt="Cinnamoroll">
-
-<h1>Choose Your Message!</h1>
+<h2>Choose your message</h2>
 
 <p>
-There are two special messages<br>
-waiting just for you.
+There are two special messages waiting for you.
+Which one would you like to read first?
 </p>
 
-<div class="menu">
-<button onclick="showPage('bontot')">
-<span>💌</span>
-Pesan Bontot
-</button>
-
-<button onclick="showPage('peluy')">
-<span>💙</span>
-Pesan Peluy
-</button>
+<div class="photos two">
+<div class="polaroid">
+<img src="52b49819-6932-475e-9a53-65aee8332053.jpeg">
+<div class="caption">together ♡</div>
 </div>
 
-<button class="back" onclick="showPage('birthday')">
-← Back
+<div class="polaroid">
+<img src="56e0d48a-7443-4bc5-9882-c8cf3a8bead6.jpeg">
+<div class="caption">good times</div>
+</div>
+</div>
+
+<button class="choice" onclick="go('bontot')">
+💌 Pesan Bontot
 </button>
+
+<button class="choice pink" onclick="go('peluy')">
+💌 Pesan Peluy
+</button>
+
+<button class="back" onclick="go('home')">← Back</button>
 
 </div>
 </section>
 
-<!-- PAGE 3A: BONTOT -->
-<section id="bontot" class="page">
+<!-- HALAMAN PESAN BONTOT -->
+<section class="page" id="bontot">
 <div class="card">
 
-<button class="back" onclick="showPage('choices')">
-← Back
-</button>
+<div class="kicker">a message from bontot</div>
+<div class="bow">☁︎ ♡</div>
 
-<p class="subtitle">A SPECIAL MESSAGE FROM</p>
-<h1>Pesan Bontot ♡</h1>
+<h2>Dear Paienn,</h2>
 
-<img class="cinna"
-src="https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png"
-alt="Cinnamoroll">
-
-<div class="placeholder">
-📷<br>Foto Bontot dan Paienn
+<div class="photos one">
+<div class="polaroid">
+<img src="5939edad-6082-45b5-8002-6d95e743e51d.jpeg">
+<div class="caption">a memory to keep</div>
 </div>
-
-<div class="message">
-Dear Paienn,
-
-<br><br>
-Tuliskan pesan spesial dari Bontot di sini.
-<br><br>
-Semoga selalu bahagia, sehat, dan semua impianmu tercapai.
-<br><br>
-With love ♡
 </div>
-
-<div class="music">
-<b>🎵 Music for Paienn</b>
-<audio id="bontotMusic" controls></audio>
-</div>
-
-<button class="btn" onclick="showPage('ending')">
-Continue ♡
-</button>
-
-</div>
-</section>
-
-<!-- PAGE 3B: PELUY -->
-<section id="peluy" class="page">
-<div class="card">
-
-<button class="back" onclick="showPage('choices')">
-← Back
-</button>
-
-<p class="subtitle">A SPECIAL MESSAGE FROM</p>
-<h1>Pesan Peluy ♡</h1>
-
-<img class="cinna"
-src="https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png"
-alt="Cinnamoroll">
-
-<div class="placeholder">
-📷<br>Foto Peluy dan Paienn
-</div>
-
-<div class="message">
-Dear Paienn,
-
-<br><br>
-Tuliskan pesan spesial dari Peluy di sini.
-<br><br>
-Terima kasih sudah menjadi seseorang yang spesial.
-Semoga hari-harimu selalu dipenuhi kebahagiaan.
-<br><br>
-With love ♡
-</div>
-
-<div class="music">
-<b>🎵 Music for Paienn</b>
-<audio id="peluyMusic" controls></audio>
-</div>
-
-<button class="btn" onclick="showPage('ending')">
-Continue ♡
-</button>
-
-</div>
-</section>
-
-<!-- PAGE 4: ENDING -->
-<section id="ending" class="page">
-<div class="card">
-
-<div class="ribbon">🎀 ☁️ 🎂 ☁️ 🎀</div>
-
-<img class="cinna"
-src="https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png"
-alt="Cinnamoroll">
-
-<h1>Enjoyy Your Birthday!</h1>
-
-<h2>Today Is The Dayy!</h2>
 
 <p>
-May your birthday be filled with
-happiness, laughter, love,
-and beautiful memories.
+Happy birthday, Paienn! Semoga di umur yang baru
+ini semua hal baik selalu datang ke kamu. Semoga
+selalu sehat, bahagia, dimudahkan semua urusannya,
+dan semua yang kamu impikan satu per satu tercapai.
+Thank you for being you. Jangan lupa bahagia hari ini
+dan seterusnya! ♡
 </p>
 
-<div class="decoration">
-♡ ☁️ ♡ ⭐ ♡
+<div class="music">
+<b>♪ Pick a little tune</b><br>
+<button onclick="tune(0)">Soft piano ♫</button>
+<button class="back" onclick="stopTune()">Stop</button>
 </div>
 
-<p>Sending you lots of love! 🤍</p>
-
-<button class="btn" onclick="showPage('birthday')">
-Start Again ♡
-</button>
+<button onclick="go('choose')">← Back to messages</button>
+<button class="pink" onclick="go('peluy')">Next message →</button>
 
 </div>
 </section>
 
+<!-- HALAMAN PESAN PELUY -->
+<section class="page" id="peluy">
+<div class="card">
+
+<div class="kicker">a message from peluy</div>
+<div class="bow">🎀 ♡</div>
+
+<h2>For Paienn!</h2>
+
+<div class="photos one">
+<div class="polaroid">
+<img src="6dd01a98-e29c-4bfe-bffb-9df356752e8c.jpeg">
+<div class="caption">our little moments</div>
 </div>
+</div>
+
+<p>
+Happiest birthdayyy! Semoga hari-harimu selalu
+dipenuhi hal-hal menyenangkan, ketawa yang banyak,
+rezeki yang lancar, dan orang-orang baik di sekelilingmu.
+Tetap jadi Paienn yang seru dan jangan pernah berhenti
+mengejar hal-hal yang kamu mau. Sending you lots of love! ♡
+</p>
+
+<div class="music">
+<b>♪ Pick a little tune</b><br>
+<button class="pink" onclick="tune(1)">Cute melody ♡</button>
+<button class="back" onclick="stopTune()">Stop</button>
+</div>
+
+<button onclick="go('choose')">← Back to messages</button>
+<button onclick="go('closing')">One last thing →</button>
+
+</div>
+</section>
+
+<!-- HALAMAN PENUTUP -->
+<section class="page" id="closing">
+<div class="card">
+
+<div class="kicker">one more thing...</div>
+
+<img class="cinnamoroll"
+src="https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png"
+alt="Cinnamoroll">
+
+<h1>Enjoyy Your<br>Birthday!</h1>
+<h2>Today Is The Dayy ♡</h2>
+
+<p>
+May this year bring you beautiful surprises,
+unforgettable adventures, and endless reasons
+to smile. You deserve the sweetest things in life!
+</p>
+
+<div class="photos">
+<div class="polaroid">
+<img src="ac446491-cef9-4d6a-a7f2-ccb914404b18.jpeg">
+<div class="caption">best days</div>
+</div>
+
+<div class="polaroid">
+<img src="b603ff28-c398-4fe5-8b81-b134ebfc992a.jpeg">
+<div class="caption">fun times</div>
+</div>
+
+<div class="polaroid">
+<img src="a28ac2f0-a75d-4d0c-99cb-aeb0ccc7863e.jpeg">
+<div class="caption">forever memories</div>
+</div>
+</div>
+
+<div class="bow">☁︎ ♡ 🎀 ♡ ☁︎</div>
+<h2>Love you, Paienn!</h2>
+
+<button onclick="go('home')">↻ Read it again</button>
+
+</div>
+</section>
 
 <script>
-function showPage(id){
- document.querySelectorAll('.page').forEach(page=>{
-  page.classList.remove('active');
+function go(id){
+ document.querySelectorAll('.page').forEach(x=>{
+  x.classList.remove('active');
  });
  document.getElementById(id).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
+ window.scrollTo(0,0);
+}
+
+let ctx=null,osc=[];
+
+function stopTune(){
+ if(ctx){
+  osc.forEach(o=>{try{o.stop()}catch(e){}});
+  osc=[];
+  ctx.close();
+  ctx=null;
+ }
+}
+
+function tune(which){
+ stopTune();
+ let AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+
+ ctx=new AC();
+
+ let ns=which
+ ?[659,784,880,784,659,587,659,784]
+ :[523,659,784,659,587,659,523];
+
+ let t=ctx.currentTime+.05;
+
+ ns.forEach(n=>{
+  let o=ctx.createOscillator();
+  let g=ctx.createGain();
+
+  o.type='sine';
+  o.frequency.value=n;
+
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(.07,t+.04);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.36);
+
+  o.connect(g);
+  g.connect(ctx.destination);
+
+  o.start(t);
+  o.stop(t+.38);
+
+  osc.push(o);
+  t+=.4;
+ });
 }
 </script>
 
